@@ -1,0 +1,4 @@
+ADMIN_USER=aya83493@gmail.com
+ADMIN_PASS=secret123!
+JWT_SECRET=supersecret_test_jwt
+PORT=3000

@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كوتش الجيم أونلاين - حقق حلمك</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #070707; /* deep black base */
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Decorative tiger stripes + scribbles overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                /* soft orange glows */
+                radial-gradient(circle at 10% 30%, rgba(255,140,0,0.08), transparent 20%),
+                radial-gradient(circle at 85% 70%, rgba(255,107,0,0.06), transparent 25%),
+                /* tiger stripes */
+                repeating-linear-gradient(120deg, rgba(255,140,0,0.035) 0 6px, transparent 6px 22px),
+                /* black scribbles shapes */
+                radial-gradient(circle at 40% 10%, rgba(0,0,0,0.18) 0 6%, transparent 7%),
+                radial-gradient(circle at 70% 85%, rgba(0,0,0,0.14) 0 8%, transparent 9%);
+            background-blend-mode: screen, screen, overlay, multiply, multiply;
+            z-index: -1;
+            pointer-events: none;
+            animation: gradientShift 18s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+            padding: 18px 0;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.45s ease;
+            backdrop-filter: blur(6px);
+            border-bottom: 3px solid rgba(255, 140, 0, 0.9);
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .lang-btn {
+            background: linear-gradient(90deg, rgba(255,140,0,0.14), rgba(255,107,0,0.12));
+            border: 2px solid rgba(255,140,0,0.35);
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(6px);
+            font-size: 15px;
+        }
+        
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* prominent auth button in header */
+        #openAuthBtn {
+            background: linear-gradient(90deg, #ff8c00, #ff6b00);
+            border: 0;
+            padding: 8px 14px;
+            border-radius: 18px;
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255,107,0,0.18);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            margin-left: 12px;
+            font-size: 15px;
+        }
+
+        #openAuthBtn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255,107,0,0.28); }
+
+        /* removed tiger circular logo - replaced by scribbles */
+
+        /* scribbles overlay inside header to mimic tiger scratches */
+        .scribbles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 1;
+            opacity: 0.14;
+        }
+
+        .scribble { position: absolute; transform-origin: center; }
+        .scribble.s-1 { left: 6%; top: 12%; transform: rotate(-18deg) scale(1.1); }
+        .scribble.s-2 { right: 6%; top: 8%; transform: rotate(12deg) scale(1.05); }
+        .scribble.s-3 { left: 40%; top: 50%; transform: rotate(-6deg) scale(1.25); opacity: 0.08; }
+        .scribble path { stroke-linecap: round; stroke-linejoin: round; }
+
+    /* global scribbles placement and behavior */
+    .global-scribbles { position: absolute; inset: 0 0 auto 0; pointer-events: none; z-index: 0; }
+    .global-scribble { position: absolute; opacity: 0.12; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.25)); }
+    .global-scribble.g1 { left: -10%; top: -40px; transform: scale(1.05) rotate(-4deg); }
+    .global-scribble.g2 { right: -5%; top: 40px; transform: scale(0.95) rotate(6deg); }
+    .global-scribble.g3 { left: 20%; top: 140px; transform: scale(0.9) rotate(-8deg); }
+
+    /* ensure main sections render above scratches */
+    .hero, .motivation, .packages, .packages-grid, .package-card { position: relative; z-index: 1; }
+
+        .brand-text {
+            font-size: 22px;
+            font-weight: 900;
+            color: #ffdca6;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .logo .tagline { font-size: 12px; color: rgba(255,255,255,0.7); display:block; }
+        
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ff6b00, #ffa500, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 107, 0, 0.3);
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+        
+        .motivation {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
+            padding: 60px 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(255, 107, 0, 0.3);
+        }
+        
+        .motivation-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .motivation h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        
+        .motivation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .motivation-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 140, 0, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .motivation-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 107, 0, 0.4);
+            border-color: rgba(255, 140, 0, 0.6);
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.25) 0%, rgba(255, 140, 0, 0.15) 100%);
+        }
+        
+        .motivation-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .packages {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        
+        .packages h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+            color: #ff6b00;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .package-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9) 0%, rgba(61, 61, 61, 0.9) 100%);
+            padding: 40px;
+            border-radius: 25px;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: slideUp 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 3px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00, #ff6b00);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(255, 107, 0, 0.5);
+        }
+        
+        .package-card.popular {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffaa00 100%);
+            transform: scale(1.08);
+            box-shadow: 0 15px 50px rgba(255, 107, 0, 0.6);
+        }
+        
+        .package-card.popular::before {
+            display: none;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffd700;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .package-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            color: #ffa500;
+        }
+        
+        .package-card.popular .price {
+            color: #fff;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .features li:before {
+            content: "✓ ";
+            color: #ff6b00;
+            font-weight: bold;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+        
+        .package-card.popular .features li:before {
+            color: #ffd700;
+        }
+        
+        .subscribe-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.4);
+        }
+        
+        .package-card.popular .subscribe-btn {
+            background: #fff;
+            color: #ff6b00;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            border: 2px solid #ff6b00;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #ff6b00;
+            transition: transform 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff6b00;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffa500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff6b00;
+            border-radius: 8px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffa500;
+        }
+        
+        .payment-method {
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .payment-method img {
+            max-width: 150px;
+            margin: 10px 0;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.4);
+        }
+        
+        footer {
+            background: #1a1a1a;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 2px solid #ff6b00;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .package-card.popular {
+                transform: scale(1);
+            }
+            
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+                        <div class="logo">
+                        <div>
+                            <span class="brand-text" data-ar="كوتش مصطفى" data-en="Coach Mostafa">كوتش مصطفى</span>
+                            <span class="tagline" data-ar="كوتش أونلاين بطابع النمر البرتقالي" data-en="Orange Tiger Coaching">كوتش أونلاين</span>
+                        </div>
+                        </div>
+            <!-- scribbles overlay: decorative tiger-like scratches -->
+            <div class="scribbles" aria-hidden="true">
+                <svg class="scribble s-1" width="260" height="80" viewBox="0 0 260 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 60c40-30 80-18 120-10s80 4 140-18" stroke="#000" stroke-width="8" stroke-opacity="0.9" fill="none"/>
+                    <path d="M20 40c30-18 60-14 100-6s70 8 120-10" stroke="#ff8c00" stroke-width="6" stroke-opacity="0.6" fill="none"/>
+                </svg>
+
+                <svg class="scribble s-2" width="220" height="60" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 40c30-18 60-12 90-6s60 6 110-10" stroke="#000" stroke-width="7" stroke-opacity="0.85" fill="none"/>
+                </svg>
+
+                <svg class="scribble s-3" width="420" height="120" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 80c80-60 160-40 240-30s140 10 340-40" stroke="#ffb366" stroke-width="10" stroke-opacity="0.18" fill="none"/>
+                </svg>
+            </div>
+            <button class="lang-btn" onclick="toggleLanguage()">
+                <span id="langText">English</span>
+            </button>
+            <!-- prominent auth button for visitors -->
+            <button id="openAuthBtn" onclick="openAuthModal()" style="display:inline-block;" title="تسجيل / دخول">تسجيل / دخول</button>
+            <button id="adminBtn" title="لوحة الإدارة" style="display:none; margin-left:12px; background:transparent; border:2px solid rgba(255,140,0,0.25); color:#ffdca6; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700;">
+                لوحة الإدارة
+            </button>
+        </nav>
+    </header>
+
+    <!-- Global tiger scratches (orange + black) placed behind main content -->
+    <div class="global-scribbles" aria-hidden="true">
+        <svg class="global-scribble g1" width="900" height="260" viewBox="0 0 900 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 200c120-140 260-80 380-60s300 10 500-120" stroke="#000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M30 170c120-120 240-60 360-40s260 20 460-100" stroke="#ff7f00" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+        </svg>
+
+        <svg class="global-scribble g2" width="700" height="180" viewBox="0 0 700 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 140c90-90 180-50 270-30s200 10 350-80" stroke="#000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 120c80-80 160-40 240-20s180 8 320-60" stroke="#ff9a33" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        </svg>
+
+        <svg class="global-scribble g3" width="500" height="220" viewBox="0 0 500 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 180c60-110 120-70 180-60s140 6 260-80" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M30 150c60-90 120-50 180-40s120 6 220-60" stroke="#ffb366" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+        </svg>
+    </div>
+
+    <div class="hero">
+        <h1 data-ar="حول جسمك.. غير حياتك" data-en="Transform Your Body.. Change Your Life">حول جسمك.. غير حياتك</h1>
+        <p data-ar="رحلتك للجسم المثالي تبدأ من هنا 🔥" data-en="Your journey to the perfect body starts here 🔥">رحلتك للجسم المثالي تبدأ من هنا 🔥</p>
+    </div>
+
+    <!-- Profile widget (top-left) -->
+    <div id="profileWidget" style="position:fixed; top:14px; left:14px; z-index:1500; background:rgba(10,10,10,0.8); color:#fff; padding:12px; border-radius:12px; border:1px solid rgba(255,140,0,0.08); min-width:220px; display:block;">
+        <div style="display:flex; gap:10px; align-items:center;">
+            <div id="profileAvatar" style="width:48px; height:48px; border-radius:50%; background:#333; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:16px;"></div>
+            <div style="flex:1;">
+                <div id="profileName" style="font-weight:800; color:#ffdca6;">الزائر</div>
+                <div id="profileEmail" style="font-size:12px; color:#ccc; margin-top:4px;">--</div>
+            </div>
+        </div>
+        <div id="profileSubs" style="margin-top:10px; font-size:13px; color:#fff;"></div>
+    </div>
+
+    <!-- Admin modal -->
+    <div id="adminModal" class="modal" aria-hidden="true">
+        <div class="modal-content" style="max-width:900px;">
+            <span class="close-btn" onclick="closeAdmin()">&times;</span>
+                <button style="position:absolute; top:14px; left:18px; padding:6px 10px; border-radius:8px; background:#222; color:#ffb366; border:1px solid rgba(255,140,0,0.12); cursor:pointer;" onclick="logoutAdminOwner()">تسجيل خروج</button>
+            <h2>لوحة إدارة الاشتراكات</h2>
+            <p style="text-align:center; color:#ddd; margin-bottom:10px;">هنا تظهر طلبات الاشتراك الواردة (لصاحب الموقع).</p>
+
+            <div style="margin-bottom:12px; display:flex; gap:8px; justify-content:center;">
+                <button onclick="renderSubscriptions('all')" style="padding:8px 12px; border-radius:8px; background:#333; color:#fff; border:1px solid rgba(255,140,0,0.2);">الكل</button>
+                <button onclick="renderSubscriptions('pending')" style="padding:8px 12px; border-radius:8px; background:#222; color:#ffb366; border:1px solid rgba(255,140,0,0.2);">قيد الانتظار</button>
+                <button onclick="renderSubscriptions('approved')" style="padding:8px 12px; border-radius:8px; background:#122; color:#7fffa0; border:1px solid rgba(255,140,0,0.2);">الموافق عليها</button>
+                <button onclick="renderSubscriptions('rejected')" style="padding:8px 12px; border-radius:8px; background:#222; color:#ff9090; border:1px solid rgba(255,140,0,0.2);">المرفوضة</button>
+            </div>
+
+            <div id="adminList" style="max-height:500px; overflow:auto;"></div>
+        </div>
+    </div>
+
+    <!-- small duplicate trigger removed; header button now used for auth -->
+
+    <!-- Auth modal: login / register -->
+    <div id="authModal" class="modal" style="display:none;" aria-hidden="true">
+        <div class="modal-content" style="max-width:520px; text-align: right;">
+            <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+            <div style="display:flex; gap:8px; justify-content:center; margin-bottom:12px;">
+                <button id="authTabLogin" onclick="showAuthTab('login')" style="padding:8px 12px; border-radius:8px; background:#222; color:#ffb366; border:1px solid rgba(255,140,0,0.12); cursor:pointer;">تسجيل دخول</button>
+                <button id="authTabRegister" onclick="showAuthTab('register')" style="padding:8px 12px; border-radius:8px; background:#222; color:#ffdca6; border:1px solid rgba(255,140,0,0.08); cursor:pointer;">إنشاء حساب</button>
+            </div>
+
+            <div id="authLogin" style="display:none;">
+                <h3 style="margin-bottom:10px;">تسجيل دخول</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" required placeholder="example@email.com" style="width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid #333; background:#1a1a1a; color:#fff;">
+                    </div>
+                    <div class="form-group" style="margin-top:8px;">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••" style="width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid #333; background:#1a1a1a; color:#fff;">
+                    </div>
+                    <div style="margin-top:14px; display:flex; gap:8px; justify-content:center;">
+                        <button type="submit" style="padding:10px 16px; border-radius:10px; background:linear-gradient(135deg,#ff6b00,#ff8c00); border:none; color:#fff; cursor:pointer;">دخول</button>
+                    </div>
+                    <div id="loginError" style="color:#ff9090; margin-top:8px; display:none;"></div>
+                </form>
+            </div>
+
+            <div id="authRegister" style="display:none;">
+                <h3 style="margin-bottom:10px;">إنشاء حساب</h3>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="regName" required placeholder="أدخل اسمك الكامل" style="width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid #333; background:#1a1a1a; color:#fff;">
+                    </div>
+                    <div class="form-group" style="margin-top:8px;">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="regEmail" required placeholder="example@email.com" style="width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid #333; background:#1a1a1a; color:#fff;">
+                    </div>
+                    <div class="form-group" style="margin-top:8px;">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="regPassword" required placeholder="••••••" style="width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid #333; background:#1a1a1a; color:#fff;">
+                    </div>
+                    <div style="margin-top:14px; display:flex; gap:8px; justify-content:center;">
+                        <button type="submit" style="padding:10px 16px; border-radius:10px; background:linear-gradient(135deg,#1a8cff,#4ec3ff); border:none; color:#fff; cursor:pointer;">إنشاء</button>
+                    </div>
+                    <div id="regError" style="color:#ff9090; margin-top:8px; display:none;"></div>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="motivation">
+        <div class="motivation-content">
+            <h2 data-ar="ليه تختارنا؟" data-en="Why Choose Us?">ليه تختارنا؟</h2>
+            <p style="font-size: 20px; margin-bottom: 20px;" data-ar="إحنا مش بس كوتش، إحنا شريكك في النجاح!" data-en="We're not just a coach, we're your partner in success!">إحنا مش بس كوتش، إحنا شريكك في النجاح!</p>
+            
+            <div class="motivation-grid">
+                <div class="motivation-card">
+                    <h3 data-ar="🎯 خطة شخصية" data-en="🎯 Personal Plan">🎯 خطة شخصية</h3>
+                    <p data-ar="برنامج تدريبي مخصص ليك أنت بس، مصمم على أساس هدفك وقدراتك" data-en="A personalized training program designed just for you, based on your goals and abilities">برنامج تدريبي مخصص ليك أنت بس، مصمم على أساس هدفك وقدراتك</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <h3 data-ar="📊 نتائج مضمونة" data-en="📊 Guaranteed Results">📊 نتائج مضمونة</h3>
+                    <p data-ar="شوف الفرق في أول شهر! نظام علمي مثبت فعاليته مع آلاف العملاء" data-en="See the difference in the first month! A scientifically proven system with thousands of clients">شوف الفرق في أول شهر! نظام علمي مثبت فعاليته مع آلاف العملاء</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <h3 data-ar="💬 متابعة يومية" data-en="💬 Daily Follow-up">💬 متابعة يومية</h3>
+                    <p data-ar="إحنا معاك 24/7، متابعة مستمرة ودعم كامل لحد ما توصل لهدفك" data-en="We're with you 24/7, continuous follow-up and full support until you reach your goal">إحنا معاك 24/7، متابعة مستمرة ودعم كامل لحد ما توصل لهدفك</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <h3 data-ar="🍎 نظام غذائي" data-en="🍎 Nutrition Plan">🍎 نظام غذائي</h3>
+                    <p data-ar="أكلات لذيذة ومتنوعة، مش حرمان! نظام غذائي متكامل يناسب حياتك" data-en="Delicious and varied meals, not deprivation! A complete nutrition system that suits your lifestyle">أكلات لذيذة ومتنوعة، مش حرمان! نظام غذائي متكامل يناسب حياتك</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="packages">
+        <h2 data-ar="اختار الباقة المناسبة ليك 🎁" data-en="Choose Your Perfect Package 🎁">اختار الباقة المناسبة ليك 🎁</h2>
+        
+        <div class="packages-grid">
+            <div class="package-card">
+                <h3 data-ar="الباقة الأساسية" data-en="Basic Package">الباقة الأساسية</h3>
+                <div class="price">299 <span data-ar="جنيه" data-en="EGP">جنيه</span></div>
+                <p style="text-align: center; color: #aaa;" data-ar="شهر واحد" data-en="One Month">شهر واحد</p>
+                <ul class="features">
+                    <li data-ar="برنامج تدريبي مخصص" data-en="Personalized training program">برنامج تدريبي مخصص</li>
+                    <li data-ar="نظام غذائي أساسي" data-en="Basic nutrition plan">نظام غذائي أساسي</li>
+                    <li data-ar="متابعة أسبوعية" data-en="Weekly follow-up">متابعة أسبوعية</li>
+                    <li data-ar="مجموعة واتساب للدعم" data-en="WhatsApp support group">مجموعة واتساب للدعم</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModal('الباقة الأساسية', 'Basic Package', 299)" data-ar="اشترك الآن" data-en="Subscribe Now">اشترك الآن</button>
+            </div>
+
+            <div class="package-card">
+                <h3 data-ar="باقة المحترف" data-en="Professional Package">باقة المحترف</h3>
+                <div class="price">799 <span data-ar="جنيه" data-en="EGP">جنيه</span></div>
+                <p style="text-align: center; color: #aaa;" data-ar="3 شهور" data-en="3 Months">3 شهور</p>
+                <ul class="features">
+                    <li data-ar="برنامج تدريبي متقدم" data-en="Advanced training program">برنامج تدريبي متقدم</li>
+                    <li data-ar="نظام غذائي تفصيلي" data-en="Detailed nutrition plan">نظام غذائي تفصيلي</li>
+                    <li data-ar="متابعة كل 3 أيام" data-en="Follow-up every 3 days">متابعة كل 3 أيام</li>
+                    <li data-ar="فيديوهات توضيحية" data-en="Tutorial videos">فيديوهات توضيحية</li>
+                    <li data-ar="استشارات مجانية" data-en="Free consultations">استشارات مجانية</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModal('باقة المحترف', 'Professional Package', 799)" data-ar="اشترك الآن" data-en="Subscribe Now">اشترك الآن</button>
+            </div>
+
+            <div class="package-card popular">
+                <span class="popular-badge" data-ar="الأكثر مبيعاً" data-en="Best Seller">الأكثر مبيعاً</span>
+                <h3 data-ar="الباقة الذهبية" data-en="Gold Package">الباقة الذهبية</h3>
+                <div class="price">1299 <span data-ar="جنيه" data-en="EGP">جنيه</span></div>
+                <p style="text-align: center;" data-ar="6 شهور" data-en="6 Months">6 شهور</p>
+                <ul class="features">
+                    <li data-ar="برنامج تدريبي شامل VIP" data-en="Complete VIP training program">برنامج تدريبي شامل VIP</li>
+                    <li data-ar="نظام غذائي متكامل + بدائل" data-en="Complete nutrition plan + alternatives">نظام غذائي متكامل + بدائل</li>
+                    <li data-ar="متابعة يومية" data-en="Daily follow-up">متابعة يومية</li>
+                    <li data-ar="مكالمات فيديو أسبوعية" data-en="Weekly video calls">مكالمات فيديو أسبوعية</li>
+                    <li data-ar="قياسات دورية" data-en="Regular measurements">قياسات دورية</li>
+                    <li data-ar="مكملات غذائية مقترحة" data-en="Suggested supplements">مكملات غذائية مقترحة</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModal('الباقة الذهبية', 'Gold Package', 1299)" data-ar="اشترك الآن" data-en="Subscribe Now">اشترك الآن</button>
+            </div>
+
+            <div class="package-card">
+                <h3 data-ar="باقة التحول الكامل" data-en="Complete Transformation">باقة التحول الكامل</h3>
+                <div class="price">1999 <span data-ar="جنيه" data-en="EGP">جنيه</span></div>
+                <p style="text-align: center; color: #aaa;" data-ar="سنة كاملة" data-en="Full Year">سنة كاملة</p>
+                <ul class="features">
+                    <li data-ar="برنامج تدريبي سنوي متجدد" data-en="Yearly renewable program">برنامج تدريبي سنوي متجدد</li>
+                    <li data-ar="نظام غذائي فصلي" data-en="Seasonal nutrition plan">نظام غذائي فصلي</li>
+                    <li data-ar="متابعة يومية مكثفة" data-en="Intensive daily follow-up">متابعة يومية مكثفة</li>
+                    <li data-ar="جلسات استشارية شهرية" data-en="Monthly consultation sessions">جلسات استشارية شهرية</li>
+                    <li data-ar="تحليل جسم كامل" data-en="Complete body analysis">تحليل جسم كامل</li>
+                    <li data-ar="دعم نفسي ومعنوي" data-en="Psychological support">دعم نفسي ومعنوي</li>
+                    <li data-ar="خصم 50% على التجديد" data-en="50% discount on renewal">خصم 50% على التجديد</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModal('باقة التحول الكامل', 'Complete Transformation', 1999)" data-ar="اشترك الآن" data-en="Subscribe Now">اشترك الآن</button>
+            </div>
+
+            <div class="package-card">
+                <h3 data-ar="باقة التجربة" data-en="Trial Package">باقة التجربة</h3>
+                <div class="price">99 <span data-ar="جنيه" data-en="EGP">جنيه</span></div>
+                <p style="text-align: center; color: #aaa;" data-ar="أسبوعين" data-en="Two Weeks">أسبوعين</p>
+                <ul class="features">
+                    <li data-ar="برنامج تدريبي تجريبي" data-en="Trial training program">برنامج تدريبي تجريبي</li>
+                    <li data-ar="نصائح غذائية عامة" data-en="General nutrition tips">نصائح غذائية عامة</li>
+                    <li data-ar="متابعة أولية" data-en="Initial follow-up">متابعة أولية</li>
+                    <li data-ar="تقييم مجاني" data-en="Free assessment">تقييم مجاني</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModal('باقة التجربة', 'Trial Package', 99)" data-ar="اشترك الآن" data-en="Subscribe Now">اشترك الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="subscriptionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 data-ar="إتمام الاشتراك" data-en="Complete Subscription">إتمام الاشتراك</h2>
+            
+            <div id="packageInfo" style="text-align: center; margin-bottom: 30px; padding: 20px; background: rgba(255,107,0,0.2); border-radius: 10px;">
+                <h3 id="selectedPackage" style="color: #ff6b00;"></h3>
+                <p id="selectedPrice" style="font-size: 32px; color: #ffa500; font-weight: bold;"></p>
+            </div>
+            
+            <form id="subscriptionForm">
+                <div class="form-group">
+                    <label data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+                    <input type="text" id="fullName" required data-placeholder-ar="أدخل اسمك الكامل" data-placeholder-en="Enter your full name" placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label data-ar="رقم الموبايل" data-en="Mobile Number">رقم الموبايل</label>
+                    <input type="tel" id="phone" required placeholder="01xxxxxxxxx">
+                </div>
+                
+                <div class="form-group">
+                    <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required placeholder="example@email.com">
+                </div>
+                
+                <div class="payment-method">
+                    <h3 data-ar="طريقة الدفع" data-en="Payment Method">طريقة الدفع</h3>
+                    <p style="font-size: 18px; margin: 10px 0;" data-ar="💳 فودافون كاش" data-en="💳 Vodafone Cash">💳 فودافون كاش</p>
+                    <p style="font-size: 24px; font-weight: bold; margin: 15px 0;">01270247394</p>
+                    <p style="font-size: 14px;" data-ar="احفظ الرقم ده وحول المبلغ" data-en="Save this number and transfer the amount">احفظ الرقم ده وحول المبلغ وابعت سكرين علي واتساب</p>
+                    <a href="https://wa.me/201270247394" target="_blank" class="whatsapp-btn" data-ar="💬 تواصل معانا على واتساب" data-en="💬 Contact us on WhatsApp">💬 تواصل معانا على واتساب</a>
+                </div>
+                
+                <div class="form-group">
+                    <label data-ar="رقم عملية التحويل" data-en="Transaction ID">رقم عملية التحويل</label>
+                    <input type="text" id="transactionId" required data-placeholder-ar="أدخل رقم عملية التحويل" data-placeholder-en="Enter transaction ID" placeholder="أدخل رقم عملية التحويل">
+                </div>
+                
+                <button type="submit" class="submit-btn" data-ar="تأكيد الاشتراك 🚀" data-en="Confirm Subscription 🚀">تأكيد الاشتراك 🚀</button>
+                
+                <div id="successMessage" class="success-message" data-ar="✅ تم إرسال طلبك بنجاح! هنتواصل معاك خلال 24 ساعة" data-en="✅ Your request has been sent successfully! We'll contact you within 24 hours">
+                    ✅ تم إرسال طلبك بنجاح! هنتواصل معاك خلال 24 ساعة
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        // ---------- Owner-only admin visibility (server-backed) ----------
+        // This uses the server's /api/auth/login endpoint which validates
+        // credentials against env vars (ADMIN_USER / ADMIN_PASS). The server
+        // issues a JWT which we store in localStorage (admin_token) and use
+        // to access protected admin APIs. Do NOT keep any secret in the HTML.
+
+        const adminBtnEl = document.getElementById('adminBtn');
+
+        function showAdminButton() {
+            if (adminBtnEl) adminBtnEl.style.display = 'inline-block';
+        }
+
+        function hideAdminButton() {
+            if (adminBtnEl) adminBtnEl.style.display = 'none';
+        }
+
+        // check existing token on load and validate with server
+        (function initAdminState() {
+            try {
+                const token = localStorage.getItem('admin_token');
+                const openAuthBtn = document.getElementById('openAuthBtn');
+                // if no token, show auth button for visitors
+                if (!token) {
+                    if (openAuthBtn) openAuthBtn.style.display = 'inline-block';
+                    // auto-open modal for first-time visitors (no stored user info)
+                    const knownEmail = localStorage.getItem('user_email');
+                    if (!knownEmail) {
+                        // delay slightly so DOM is fully painted
+                        setTimeout(() => { try { openAuthModal(); } catch(e){} }, 450);
+                    }
+                    return hideAdminButton();
+                }
+                // have token -> hide the auth button (we'll rely on profile/admin)
+                if (openAuthBtn) openAuthBtn.style.display = 'none';
+                // verify token by calling protected endpoint (will 401 if invalid)
+                fetch('/api/subscriptions', { headers: { 'Authorization': 'Bearer ' + token } })
+                    .then(r => {
+                        if (r.ok) showAdminButton();
+                        else {
+                            localStorage.removeItem('admin_token');
+                            hideAdminButton();
+                            if (openAuthBtn) openAuthBtn.style.display = 'inline-block';
+                        }
+                    }).catch(() => {
+                        // network or server error -> keep admin hidden and show auth button
+                        localStorage.removeItem('admin_token');
+                        hideAdminButton();
+                        if (openAuthBtn) openAuthBtn.style.display = 'inline-block';
+                    });
+            } catch (e) {
+                hideAdminButton();
+            }
+        })();
+
+        // prompt owner for credentials and call server login
+        // open auth modal (login/register)
+        function promptAdminLogin() {
+            openAuthModal();
+        }
+
+        function openAuthModal() {
+            const m = document.getElementById('authModal');
+            if (m) m.style.display = 'block';
+            showAuthTab('login');
+        }
+
+        function closeAuthModal() {
+            const m = document.getElementById('authModal');
+            if (m) m.style.display = 'none';
+        }
+
+        function showAuthTab(tab) {
+            const login = document.getElementById('authLogin');
+            const reg = document.getElementById('authRegister');
+            const tLogin = document.getElementById('authTabLogin');
+            const tReg = document.getElementById('authTabRegister');
+            if (tab === 'login') {
+                if (login) login.style.display = 'block';
+                if (reg) reg.style.display = 'none';
+                if (tLogin) tLogin.style.opacity = '1';
+                if (tReg) tReg.style.opacity = '0.6';
+            } else {
+                if (login) login.style.display = 'none';
+                if (reg) reg.style.display = 'block';
+                if (tLogin) tLogin.style.opacity = '0.6';
+                if (tReg) tReg.style.opacity = '1';
+            }
+        }
+
+        // handle login form
+        document.addEventListener('DOMContentLoaded', function() {
+            // helper to decode JWT payload
+            function parseJwt(token) {
+                try {
+                    const p = token.split('.')[1];
+                    const json = atob(p.replace(/-/g,'+').replace(/_/g,'/'));
+                    return JSON.parse(decodeURIComponent(escape(json)));
+                } catch (e) { return null; }
+            }
+
+            // update profile widget based on token or localStorage
+            async function updateProfileWidget() {
+                const widget = document.getElementById('profileWidget');
+                const nameEl = document.getElementById('profileName');
+                const emailEl = document.getElementById('profileEmail');
+                const subsEl = document.getElementById('profileSubs');
+                if (!widget || !nameEl || !emailEl || !subsEl) return;
+                subsEl.innerHTML = '';
+
+                const token = localStorage.getItem('admin_token');
+                let email = localStorage.getItem('user_email') || '';
+                if (token) {
+                    const payload = parseJwt(token);
+                    if (payload && payload.email) {
+                        email = payload.email;
+                        localStorage.setItem('user_email', email);
+                    }
+                }
+
+                let displayName = localStorage.getItem('user_fullName') || email || 'الزائر';
+                nameEl.textContent = displayName;
+                const avatarEl = document.getElementById('profileAvatar');
+                function initialsFrom(name, email) {
+                    if (name) {
+                        const parts = name.trim().split(/\s+/).filter(Boolean);
+                        if (parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+                        return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+                    }
+                    if (email) return email[0].toUpperCase();
+                    return '؟';
+                }
+
+                function colorFromString(s) {
+                    let hash = 0; for (let i=0;i<s.length;i++) hash = s.charCodeAt(i) + ((hash<<5)-hash);
+                    const h = Math.abs(hash) % 360; return `hsl(${h} 70% 30%)`;
+                }
+                // set avatar
+                if (avatarEl) {
+                    const initials = initialsFrom(displayName, email || '');
+                    avatarEl.textContent = initials;
+                    avatarEl.style.background = colorFromString(email || displayName || 'x');
+                }
+                emailEl.textContent = email || '';
+
+                // load subscriptions (server if logged-in, else localStorage)
+                let list = [];
+                try {
+                    if (token) {
+                        const res = await fetch('/api/subscriptions/me', { headers: { 'Authorization': 'Bearer ' + token } });
+                        if (res.ok) {
+                            const body = await res.json();
+                            list = body && body.list ? body.list : [];
+                        }
+                    }
+                } catch (e) { console.error('profile fetch error', e); }
+
+                if (!list || list.length === 0) {
+                    // fallback to localStorage subscriptions matching email
+                    try {
+                        const key = 'subscriptions_list_v1';
+                        const raw = localStorage.getItem(key);
+                        const all = raw ? JSON.parse(raw) : [];
+                        if (email) list = all.filter(x => x.email && x.email.toLowerCase() === email.toLowerCase());
+                    } catch (e) { list = []; }
+                }
+
+                if (!list || list.length === 0) {
+                    subsEl.innerHTML = '<div style="color:#aaa;">لا اشتراكات بعد</div>';
+                    widget.style.display = email ? 'block' : 'none';
+                    return;
+                }
+
+                // render subscriptions with remaining days
+                list.forEach(s => {
+                    const pkg = s.package || s.pack || s.title || 'اشتراك';
+                    const endsAt = s.endsAt || s.endAt || null;
+                    let remText = '';
+                    if (endsAt) {
+                        const remain = Math.ceil((Date.parse(endsAt) - Date.now()) / (1000*60*60*24));
+                        if (remain > 1) remText = `${remain} يوم`;
+                        else if (remain === 1) remText = `يوم واحد`;
+                        else if (remain === 0) remText = `اليوم آخر`;
+                        else remText = `منتهية`;
+                    } else {
+                        remText = s.status === 'approved' ? 'مفعلة' : s.status;
+                    }
+                    const el = document.createElement('div');
+                    el.style.marginTop = '6px';
+                    el.style.fontSize = '13px';
+                    el.innerHTML = `<strong style="color:#ffb366">${escapeHtml(pkg)}</strong> <span style="float:left; color:#ccc;">${escapeHtml(String(remText))}</span>`;
+                    subsEl.appendChild(el);
+                });
+                widget.style.display = 'block';
+            }
+
+            // call updateProfileWidget on load (after DOMContentLoaded continues)
+            setTimeout(updateProfileWidget, 300);
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const email = document.getElementById('loginEmail').value.trim();
+                    const password = document.getElementById('loginPassword').value;
+                    const errEl = document.getElementById('loginError');
+                    if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+                    try {
+                        const res = await fetch('/api/users/login', {
+                            method: 'POST', headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email, password })
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (res.ok && data && data.token) {
+                            localStorage.setItem('admin_token', data.token);
+                            // store basic user info from token
+                            const payload = parseJwt(data.token);
+                            if (payload && payload.email) localStorage.setItem('user_email', payload.email);
+                            if (payload && payload.id) localStorage.setItem('user_id', payload.id);
+                            if (payload && payload.role) localStorage.setItem('user_role', payload.role);
+                            if (payload && payload.name) localStorage.setItem('user_fullName', payload.name);
+                            // verify admin access
+                            const ok = await fetch('/api/subscriptions', { headers: { 'Authorization': 'Bearer ' + data.token } });
+                            if (ok.ok) {
+                                showAdminButton();
+                                try { const b = document.getElementById('openAuthBtn'); if (b) b.style.display = 'none'; } catch(e){}
+                                closeAuthModal();
+                                alert('تم تسجيل الدخول وإظهار لوحة الإدارة');
+                            } else {
+                                // not admin - remove admin_token (but keep token? we remove to avoid confusion)
+                                localStorage.removeItem('admin_token');
+                                if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'الحساب ليس له صلاحية المدير'; }
+                            }
+                            // update profile widget (if user not admin, still show profile)
+                            try { updateProfileWidget(); } catch (e) {}
+                        } else {
+                            if (errEl) { errEl.style.display = 'block'; errEl.textContent = (data && data.message) ? data.message : 'فشل تسجيل الدخول'; }
+                        }
+                    } catch (err) {
+                        console.error('login error', err);
+                        if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'خطأ في الاتصال بالخادم'; }
+                    }
+                });
+            }
+
+            const regForm = document.getElementById('registerForm');
+            if (regForm) {
+                regForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('regName').value.trim();
+                    const email = document.getElementById('regEmail').value.trim();
+                    const password = document.getElementById('regPassword').value;
+                    const errEl = document.getElementById('regError');
+                    if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+                    try {
+                        const res = await fetch('/api/users/register', {
+                            method: 'POST', headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email, password, name })
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (res.ok && data && data.token) {
+                            localStorage.setItem('admin_token', data.token);
+                            // store user info
+                            const payload = parseJwt(data.token);
+                            if (payload && payload.email) localStorage.setItem('user_email', payload.email);
+                            if (payload && payload.id) localStorage.setItem('user_id', payload.id);
+                            if (payload && payload.role) localStorage.setItem('user_role', payload.role);
+                            if (payload && payload.name) localStorage.setItem('user_fullName', payload.name);
+                            const ok = await fetch('/api/subscriptions', { headers: { 'Authorization': 'Bearer ' + data.token } });
+                            if (ok.ok) {
+                                showAdminButton();
+                                try { const b = document.getElementById('openAuthBtn'); if (b) b.style.display = 'none'; } catch(e){}
+                                closeAuthModal();
+                                alert('تم إنشاء الحساب ومنح صلاحية المدير (إن كان هذا البريد هو admin)');
+                            } else {
+                                localStorage.removeItem('admin_token');
+                                if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'تم إنشاء الحساب لكن البريد ليس مملوكاً للمدير'; }
+                            }
+                            try { updateProfileWidget(); } catch(e) {}
+                        } else {
+                            if (errEl) { errEl.style.display = 'block'; errEl.textContent = (data && data.message) ? data.message : 'فشل إنشاء الحساب'; }
+                        }
+                    } catch (err) {
+                        console.error('register error', err);
+                        if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'خطأ في الاتصال بالخادم'; }
+                    }
+                });
+            }
+        });
+
+        function logoutAdminOwner() {
+            try { localStorage.removeItem('admin_token'); } catch (e) {}
+            // hide UI
+            hideAdminButton();
+            try { const b = document.getElementById('openAuthBtn'); if (b) b.style.display = 'inline-block'; } catch(e){}
+            // also close modal if open
+            const m = document.getElementById('adminModal');
+            if (m) m.style.display = 'none';
+            alert('تم تسجيل الخروج');
+        }
+
+        // Disable right-click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+        
+        // Disable keyboard shortcuts for copying
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) {
+                e.preventDefault();
+            }
+            if (e.key === 'F12') {
+                e.preventDefault();
+            }
+        });
+        
+        let selectedPackageName = '';
+        let selectedPackagePrice = 0;
+        let currentLang = 'ar';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                document.getElementById('langText').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.getElementById('langText').textContent = 'English';
+            }
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-ar]').forEach(element => {
+                const text = currentLang === 'ar' ? element.getAttribute('data-ar') : element.getAttribute('data-en');
+                if (element.tagName === 'INPUT') {
+                    element.placeholder = currentLang === 'ar' ? element.getAttribute('data-placeholder-ar') : element.getAttribute('data-placeholder-en');
+                } else {
+                    element.textContent = text;
+                }
+            });
+        }
+        
+        function openModal(packageNameAr, packageNameEn, price) {
+            selectedPackageName = currentLang === 'ar' ? packageNameAr : packageNameEn;
+            selectedPackagePrice = price;
+            
+            const currency = currentLang === 'ar' ? 'جنيه' : 'EGP';
+            document.getElementById('selectedPackage').textContent = selectedPackageName;
+            document.getElementById('selectedPrice').textContent = price + ' ' + currency;
+            document.getElementById('subscriptionModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('subscriptionModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('subscriptionForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+        }
+        
+        const subscriptionForm = document.getElementById('subscriptionForm');
+    subscriptionForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Make sure required fields are valid before proceeding
+            if (!subscriptionForm.checkValidity()) {
+                subscriptionForm.reportValidity();
+                return;
+            }
+
+            const formData = {
+                package: selectedPackageName,
+                price: selectedPackagePrice,
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                transactionId: document.getElementById('transactionId').value
+            };
+
+            console.log('بيانات الاشتراك:', formData);
+
+            // compute endsAt based on package
+            function packageDurationDays(pkg) {
+                const p = (pkg || '').toLowerCase();
+                if (p.includes('gold') || p.includes('الذهبية')) return 180;
+                if (p.includes('professional') || p.includes('المحترف')) return 90;
+                if (p.includes('complete') || p.includes('التحول الكامل')) return 365;
+                if (p.includes('trial') || p.includes('التجربة')) return 14;
+                // default Basic
+                return 30;
+            }
+
+            const durDays = packageDurationDays(formData.package);
+            const endsAt = new Date(Date.now() + durDays * 24 * 60 * 60 * 1000).toISOString();
+            formData.endsAt = endsAt;
+
+            // try sending to server; fallback to localStorage if network fails
+            let savedEntry = null;
+            try {
+                const res = await fetch('/api/subscriptions', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                const body = await res.json().catch(() => ({}));
+                if (res.ok && body && body.entry) {
+                    savedEntry = body.entry;
+                } else {
+                    console.warn('server subscription save failed', body);
+                }
+            } catch (err) {
+                console.warn('subscription server save error', err);
+            }
+
+            try {
+                // always save some local copy for offline
+                const key = 'subscriptions_list_v1';
+                const raw = localStorage.getItem(key);
+                const list = raw ? JSON.parse(raw) : [];
+                const id = savedEntry ? savedEntry.id : (Date.now().toString(36) + Math.random().toString(36).slice(2,6));
+                const entry = Object.assign({ id, status: (savedEntry && savedEntry.status) ? savedEntry.status : 'pending', createdAt: (savedEntry && savedEntry.createdAt) ? savedEntry.createdAt : new Date().toISOString() }, formData);
+                // keep endsAt normalized
+                if (entry.endsAt) entry.endsAt = new Date(entry.endsAt).toISOString();
+                list.unshift(entry);
+                localStorage.setItem(key, JSON.stringify(list));
+                // save user's fullName/email locally for profile
+                try { if (formData.fullName) localStorage.setItem('user_fullName', formData.fullName); } catch(e){}
+                try { if (formData.email) localStorage.setItem('user_email', formData.email); } catch(e){}
+                // update admin UI if open
+                if (document.getElementById('adminModal').style.display === 'block') renderSubscriptions();
+                // update profile widget
+                try { updateProfileWidget(); } catch(e) {}
+            } catch (err) {
+                console.error('failed saving subscription locally', err);
+            }
+
+            // Build a WhatsApp message. Respect current language (Arabic or English)
+            function buildWhatsAppMessage(data) {
+                if (currentLang === 'ar') {
+                    return `طلب اشتراك جديد\n---\nالباقة: ${data.package}\nالسعر: ${data.price}\nالاسم: ${data.fullName}\nرقم الموبايل: ${data.phone}\nالبريد الإلكتروني: ${data.email}\nرقم العملية: ${data.transactionId}`;
+                } else {
+                    return `New subscription request\n---\nPackage: ${data.package}\nPrice: ${data.price}\nFull name: ${data.fullName}\nPhone: ${data.phone}\nEmail: ${data.email}\nTransaction ID: ${data.transactionId}`;
+                }
+            }
+
+            const message = buildWhatsAppMessage(formData);
+            const waNumber = '201270247394'; // recipient number (same as payment info)
+            const waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(message);
+
+            // Open WhatsApp (Web or App) in a new tab/window with the prefilled message
+            window.open(waUrl, '_blank');
+
+            // Show success UI then close modal after a short delay
+            document.getElementById('successMessage').style.display = 'block';
+
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        });
+
+            // --- Admin panel logic ---
+            const adminBtn = document.getElementById('adminBtn');
+            const adminModal = document.getElementById('adminModal');
+
+            adminBtn.addEventListener('click', () => {
+                openAdmin();
+            });
+
+            function openAdmin() {
+                adminModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                renderSubscriptions('all');
+            }
+
+            function closeAdmin() {
+                adminModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            function normalizePhoneForWa(number) {
+                if (!number) return '';
+                let n = number.trim();
+                // if starts with +, strip +
+                if (n.startsWith('+')) n = n.slice(1);
+                // if starts with 0 -> assume Egyptian 20
+                if (/^0\d{9,}$/.test(n)) {
+                    return '20' + n.replace(/^0+/, '');
+                }
+                // if starts with 1 and length 10 (unlikely) or already country code, return as is
+                return n;
+            }
+
+            function sendWhatsAppTo(number, text) {
+                const normalized = normalizePhoneForWa(number);
+                const url = 'https://wa.me/' + normalized + '?text=' + encodeURIComponent(text);
+                window.open(url, '_blank');
+            }
+
+            async function renderSubscriptions(filter='all') {
+                const container = document.getElementById('adminList');
+                container.innerHTML = '';
+
+                // If we have an admin token, fetch authoritative list from server
+                try {
+                    const token = localStorage.getItem('admin_token');
+                    let list = [];
+                    if (token) {
+                        const res = await fetch('/api/subscriptions', { headers: { 'Authorization': 'Bearer ' + token } });
+                        if (res.ok) {
+                            const body = await res.json();
+                            list = body && body.list ? body.list : [];
+                        } else if (res.status === 401 || res.status === 403) {
+                            // invalid token
+                            localStorage.removeItem('admin_token');
+                            hideAdminButton();
+                            container.innerHTML = '<p style="text-align:center; color:#ccc;">غير مصرح - قم بتسجيل الدخول</p>';
+                            return;
+                        } else {
+                            // other server issue - fall back to localStorage
+                            const key = 'subscriptions_list_v1';
+                            const raw = localStorage.getItem(key);
+                            list = raw ? JSON.parse(raw) : [];
+                        }
+                    } else {
+                        // no token, fallback to localStorage (existing behavior)
+                        const key = 'subscriptions_list_v1';
+                        const raw = localStorage.getItem(key);
+                        list = raw ? JSON.parse(raw) : [];
+                    }
+
+                    const filtered = list.filter(item => filter === 'all' ? true : item.status === filter);
+                    if (filtered.length === 0) {
+                        container.innerHTML = '<p style="text-align:center; color:#ccc;">لا توجد طلبات</p>';
+                        return;
+                    }
+
+                    function statusLabel(status) {
+                        if (currentLang === 'ar') {
+                            if (status === 'pending') return 'قيد الانتظار';
+                            if (status === 'approved') return 'موافق عليها';
+                            if (status === 'rejected') return 'مرفوض';
+                            return status;
+                        } else {
+                            if (status === 'pending') return 'pending';
+                            if (status === 'approved') return 'approved';
+                            if (status === 'rejected') return 'rejected';
+                            return status;
+                        }
+                    }
+
+                    filtered.forEach(item => {
+                        const el = document.createElement('div');
+                        el.style.cssText = 'background:#111; border:1px solid rgba(255,140,0,0.08); padding:12px; margin:8px; border-radius:10px; color:#eee;';
+
+                        // build buttons only if pending
+                        const isPending = item.status === 'pending';
+                        const btns = isPending ? `
+                            <button data-id="${item.id}" onclick="approveSubscription('${item.id}')" style="background:#1a8c00; color:#fff; border:none; padding:8px 10px; border-radius:8px; cursor:pointer;">✔ موافقة</button>
+                            <button data-id="${item.id}" onclick="rejectSubscription('${item.id}')" style="background:#b22222; color:#fff; border:none; padding:8px 10px; border-radius:8px; cursor:pointer;">✖ رفض</button>
+                        ` : '';
+
+                        // status badge color mapping
+                        const statusBg = item.status === 'approved' ? '#0a8c44' : (item.status === 'rejected' ? '#8c0a0a' : '#333');
+                        const statusText = statusLabel(item.status);
+                        const txLabel = currentLang === 'ar' ? 'رقم العملية' : 'Transaction ID';
+
+                        el.innerHTML = `
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                                <div style="flex:1; min-width:220px;">
+                                    <strong>${escapeHtml(item.fullName)}</strong> — <span style="color:#ffb366">${escapeHtml(item.package)}</span>
+                                    <div style="font-size:13px; color:#aaa">${escapeHtml(item.phone)} • ${escapeHtml(item.email)}</div>
+                                    <div style="font-size:13px; color:#ddd">${txLabel}: ${escapeHtml(item.transactionId || '')}</div>
+                                    <div style="font-size:12px; color:#777">${new Date(item.createdAt).toLocaleString()}</div>
+                                </div>
+                                <div style="display:flex; gap:8px; align-items:center;">
+                                    <div style="min-width:88px; text-align:center;">
+                                        <span style="display:inline-block; padding:6px 10px; border-radius:8px; background:${statusBg}; color:#fff;">${statusText}</span>
+                                    </div>
+                                    <div id="actions-${item.id}" style="display:flex; gap:8px; align-items:center;">
+                                        ${btns}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        container.appendChild(el);
+                    });
+                } catch (err) {
+                    console.error('renderSubscriptions error', err);
+                    const key = 'subscriptions_list_v1';
+                    const raw = localStorage.getItem(key);
+                    const list = raw ? JSON.parse(raw) : [];
+                    if (list.length === 0) {
+                        container.innerHTML = '<p style="text-align:center; color:#ccc;">لا توجد طلبات</p>';
+                    }
+                }
+            }
+
+            // simple HTML escape
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/[&<>"']/g, function(s) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]); });
+            }
+
+            async function updateSubscriptionStatus(id, status) {
+                // if we have a server token, update via API
+                try {
+                    const token = localStorage.getItem('admin_token');
+                    if (token) {
+                        const res = await fetch('/api/subscriptions/' + encodeURIComponent(id) + '/status', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': 'Bearer ' + token
+                            },
+                            body: JSON.stringify({ status })
+                        });
+                        if (!res.ok) {
+                            console.error('updateSubscriptionStatus server error', await res.text());
+                            return false;
+                        }
+                        const body = await res.json();
+                        await renderSubscriptions();
+                        return body.entry;
+                    }
+                } catch (err) {
+                    console.error('updateSubscriptionStatus error', err);
+                }
+
+                // fallback: update localStorage
+                const key = 'subscriptions_list_v1';
+                const raw = localStorage.getItem(key);
+                const list = raw ? JSON.parse(raw) : [];
+                const idx = list.findIndex(x => x.id === id);
+                if (idx === -1) return false;
+                list[idx].status = status;
+                list[idx].updatedAt = new Date().toISOString();
+                localStorage.setItem(key, JSON.stringify(list));
+                renderSubscriptions();
+                return list[idx];
+            }
+
+            window.approveSubscription = async function(id) {
+                const item = await updateSubscriptionStatus(id, 'approved');
+                if (!item) return;
+                // build confirmation message (Arabic/English depending on currentLang)
+                const msgAr = `✅ تم تفعيل اشتراكك\nالباقة: ${item.package}\nالاسم: ${item.fullName}\\nشكراً لتعاملك معانا`;
+                const msgEn = `✅ Your subscription is confirmed\nPackage: ${item.package}\nName: ${item.fullName}\\nThanks for joining`;
+                const message = currentLang === 'ar' ? msgAr : msgEn;
+                sendWhatsAppTo(item.phone, message);
+            }
+
+            window.rejectSubscription = async function(id) {
+                const item = await updateSubscriptionStatus(id, 'rejected');
+                if (!item) return;
+                const msgAr = `❌ تم رفض طلب الاشتراك\nالباقة: ${item.package}\nالاسم: ${item.fullName}\\nتواصل معنا للمزيد`;
+                const msgEn = `❌ Your subscription request was declined\nPackage: ${item.package}\nName: ${item.fullName}\\nContact us for more`;
+                const message = currentLang === 'ar' ? msgAr : msgEn;
+                sendWhatsAppTo(item.phone, message);
+            }
+
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('subscriptionModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.package-card, .motivation-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+       <footer style="text-align: center; background: #1a1a1a; padding: 40px 20px; margin-top: 60px; border-top: 3px solid #ff8c00;">
+  <p style="font-size: 18px; color: #fff;">جاهز تبدأ رحلتك؟ 💪</p>
+
+  <a href="https://wa.me/201270247394" target="_blank" class="footer-btn">
+    تواصل عبر واتساب الآن
+  </a>
+
+  <p style="color: #aaa; margin-top: 15px;">© 2025 Coach Online | كل الحقوق محفوظة</p>
+</footer>
+
+<style>
+  .footer-btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #ff8c00, #ff5e00);
+    color: #fff;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(255, 140, 0, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .footer-btn:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #ffa733, #ff6a00);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.6);
+  }
+
+  .footer-btn:active {
+    transform: scale(0.96);
+  }
+</style>
+</body>
+</html>
+
